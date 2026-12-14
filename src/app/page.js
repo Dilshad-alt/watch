@@ -1,69 +1,149 @@
-import Image from "next/image";
+import WatchScene from "@/components/watch/WatchScene";
+import Craftsmanship from "@/components/watch/Craftsmanship";
+import Specifications from "@/components/watch/Specifications";
+import About from "@/components/watch/About";
+import Collection from "@/components/watch/Collection";
+import WearYourStyle from "@/components/watch/WearYourStyle";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main>
+      <section id="watch-section" className="relative h-[500vh]">
+        <div
+          id="watch-stage"
+          className="sticky top-0 h-screen w-full overflow-hidden bg-[#eeeeeb] text-[#101010]"
+        >
+          {/* Navbar */}
+          <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 py-6 md:px-12">
+            <a href="#" className="text-xl font-medium tracking-[0.4em]">
+              AUREN
+            </a>
+
+            <nav className="hidden gap-10 text-xs uppercase tracking-widest md:flex">
+              <a href="#watch-section">Collection</a>
+              <a href="#craftsmanship">Craftsmanship</a>
+              <a href="#about">About</a>
+            </nav>
+
+            <span className="text-xs uppercase tracking-widest">
+              Est. 2026
+            </span>
+          </header>
+
+          {/* Background Typography */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <h1
+              id="watch-title"
+              className="text-[13vw] font-light tracking-wide text-black/15"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              AUREN
+            </h1>
+          </div>
+
+          {/* 3D Watch */}
+          <div className="absolute inset-0 z-10">
+            <WatchScene />
+          </div>
+
+          {/* Orbital Lines */}
+          <div
+            id="watch-orbits"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center opacity-0"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <svg
+              viewBox="0 0 800 600"
+              className="w-[85%] max-w-[850px] overflow-visible"
+              fill="none"
+            >
+              {[25, -25, 65].map((angle) => (
+                <ellipse
+                  key={angle}
+                  cx="400"
+                  cy="300"
+                  rx="350"
+                  ry="115"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeOpacity="0.65"
+                  transform={`rotate(${angle} 400 300)`}
+                />
+              ))}
+            </svg>
+          </div>
+
+          {/* Chapter Indicators */}
+          <div className="pointer-events-none absolute right-8 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-6 md:flex">
+            {["01", "02", "03", "04", "05"].map((number, index) => (
+              <div
+                key={number}
+                data-chapter={index}
+                className={`flex items-center gap-3 text-[10px] tracking-widest ${index === 0 ? "opacity-100" : "opacity-30"
+                  }`}
+              >
+                <div
+                  data-chapter-line={index}
+                  className={`h-px bg-current ${index === 0 ? "w-6" : "w-2"
+                    }`}
+                />
+
+                {number}
+              </div>
+            ))}
+          </div>
+
+          {/* Product Caption */}
+          <div
+            id="watch-caption"
+            className="pointer-events-none absolute bottom-10 z-30 w-full px-4 text-center"
+          >
+            <p
+              id="watch-subtitle"
+              className="text-[10px] uppercase tracking-[0.4em]"
+            >
+              A study in time
+            </p>
+
+            <p id="watch-description" className="mt-3 text-lg font-light">
+              Precision, in its purest form.
+            </p>
+          </div>
+
+          {/* Scroll Hint */}
+          <div className="absolute bottom-10 left-12 z-30 hidden items-center gap-4 md:flex">
+            <span className="text-[10px] uppercase tracking-widest">
+              Scroll to explore
+            </span>
+
+            <div className="h-10 w-px bg-current opacity-40" />
+          </div>
+
+          {/* Chapter Counter */}
+          <div className="absolute bottom-10 right-12 z-30 hidden text-right md:block">
+            <p className="text-[10px] uppercase tracking-widest opacity-50">
+              Designed to endure
+            </p>
+
+            <p id="chapter-counter" className="mt-2 text-xs">
+              01 / 05
+            </p>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="absolute bottom-0 left-0 z-40 h-[2px] w-full bg-current/10">
+            <div
+              id="scroll-progress"
+              className="h-full w-full origin-left scale-x-0 bg-current"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+      <Collection/>
+      <WearYourStyle />
+       <About />
+      <Craftsmanship />
+      <Craftsmanship />
+      <Specifications />
+     
+    </main>
   );
 }
