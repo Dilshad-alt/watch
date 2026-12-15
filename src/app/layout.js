@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/watch/SmoothScroll";
@@ -46,6 +47,17 @@ export default function RootLayout({ children }) {
         </SmoothScroll>
         <ScrollToTopButton />
         <WhatsAppButton />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PR2QG3SG"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
