@@ -1,52 +1,149 @@
-export default function Footer() {
-  return (
-    <footer className="bg-[#101010] px-6 pb-8 text-white md:px-12">
-      <div className="border-t border-white/15 pt-12">
-        <div className="flex flex-col justify-between gap-10 md:flex-row">
-          <div>
-            <h2 className="text-3xl font-light tracking-[0.4em]">
-              AUREN
-            </h2>
+"use client";
 
-            <p className="mt-4 text-sm text-white/50">
-              Time, perfected.
-            </p>
+import Link from "next/link";
+import { useRef, useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+const getYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
+const socialLinks = [
+  { label: "Facebook", url: "https://www.facebook.com/dialdaur/" },
+  { label: "Instagram", url: "https://www.instagram.com/dialdaur/" },
+];
+
+export default function Footer() {
+  const stageRef = useRef(null);
+  const dialRef = useRef(null);
+  const year = useSyncExternalStore(subscribe, getYear, getServerYear);
+
+  function moveDial(event) {
+    const stage = stageRef.current;
+    const dial = dialRef.current;
+
+    if (
+      !stage ||
+      !dial ||
+      event.pointerType !== "mouse" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const bounds = stage.getBoundingClientRect();
+    const radius = dial.offsetWidth / 2;
+    const limit = Math.max(0, bounds.width / 2 - radius - 16);
+    const offset = event.clientX - bounds.left - bounds.width / 2;
+    const x = Math.max(-limit, Math.min(limit, offset));
+    const angle = (x / radius) * (180 / Math.PI);
+
+    dial.style.setProperty("--dial-x", `${x}px`);
+    dial.style.setProperty("--dial-angle", `${angle}deg`);
+  }
+
+  return (
+    <footer
+      onPointerMove={moveDial}
+      className="overflow-hidden bg-[#171b19] text-[#e8e1cf]"
+    >
+      <div className="mx-auto max-w-[1600px] px-5 pt-10 sm:px-10 md:pt-14 lg:px-14">
+        <Link
+          href="/"
+          aria-label="DialDaur home"
+          className="block w-fit pb-5 text-[clamp(2.5rem,16vw,14rem)] font-semibold leading-[0.8] tracking-[-0.075em] md:pb-8"
+        >
+          DIALDAUR
+        </Link>
+
+        <div className="grid items-end gap-6 border-y border-[#e8e1cf]/15 py-6 md:grid-cols-[150px_minmax(0,1fr)_150px] md:items-start md:py-8">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:flex-col md:gap-3"
+          >
+            <Link href="/#collection" className="hover:underline">
+              Collection
+            </Link>
+            <Link href="/#about" className="hover:underline">
+              About
+            </Link>
+          </nav>
+
+          <div
+            ref={stageRef}
+            aria-hidden="true"
+            className="relative order-first h-32 min-w-0 md:order-none md:h-44"
+          >
+            <div
+              ref={dialRef}
+              className="absolute bottom-2 left-1/2 aspect-square w-28 rounded-full border border-[#74766c] bg-[#242824] shadow-[0_12px_24px_#0007,inset_0_0_0_5px_#171b19,inset_0_0_0_6px_#45483f] transition-transform duration-[420ms] ease-out motion-reduce:transform-none motion-reduce:transition-none md:w-36"
+              style={{
+                transform:
+                  "translateX(calc(-50% + var(--dial-x, 0px))) rotate(var(--dial-angle, 0deg))",
+              }}
+            >
+              {Array.from({ length: 12 }, (_, index) => (
+                <span
+                  key={index}
+                  className="absolute inset-[10%]"
+                  style={{ transform: `rotate(${index * 30}deg)` }}
+                >
+                  <span
+                    className={`absolute left-1/2 top-0 -translate-x-1/2 rounded-sm bg-[#e8e1cf] ${
+                      index % 3 === 0 ? "h-3 w-[3px]" : "h-2 w-[2px] opacity-75"
+                    }`}
+                  />
+                </span>
+              ))}
+
+              <span className="absolute left-1/2 top-[29%] -translate-x-1/2 text-[7px] font-medium tracking-[0.18em] md:text-[9px]">
+                DIALDAUR
+              </span>
+
+              <span className="absolute bottom-1/2 left-1/2 h-[25%] w-[3px] origin-bottom -translate-x-1/2 rotate-[-55deg] rounded-full bg-[#e8e1cf]" />
+              <span className="absolute bottom-1/2 left-1/2 h-[34%] w-[2px] origin-bottom -translate-x-1/2 rotate-[55deg] rounded-full bg-[#e8e1cf]" />
+              <span className="dial-second-hand pointer-events-none absolute inset-0">
+                <span className="absolute bottom-1/2 left-1/2 h-[37%] w-[1.5px] origin-bottom -translate-x-1/2 rotate-[148deg] rounded-full bg-[#cf755e]" />
+              </span>
+              <span className="absolute left-1/2 top-1/2 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e8e1cf]" />
+            </div>
           </div>
 
-          <nav className="flex gap-6 text-xs text-white/60">
-            <a href="#watch-section">Collection</a>
-            <a href="#craftsmanship">Craftsmanship</a>
-            <a href="#about">About</a>
+          <nav
+            aria-label="Social media"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:flex-col md:items-end md:gap-3"
+          >
+            {socialLinks.map(({ label, url }) => (
+              <a
+                key={label}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                {label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </nav>
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/50">
-          <p>© 2026 AUREN. Independent design concept.</p>
-
-          <p className="mt-3">
-            3D model:{" "}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 text-xs text-[#e8e1cf]/65">
+          <p>© {year} DialDaur</p>
+          <p>
+            3D model credit{" "}
             <a
               href="https://sketchfab.com/3d-models/rolex-datejust-9ad3e4c91e91405d9fc526c8ef496d0e"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
+              className="underline underline-offset-2"
             >
-              Rolex Datejust by Yevhen Artamonov
+              Yevhen Artamonov
             </a>
-            . Licensed under{" "}
+            {" · "}
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
+              className="underline underline-offset-2"
             >
               CC BY 4.0
             </a>
-            . Geometry and textures optimized for web.
-          </p>
-
-          <p className="mt-2">
-            Not affiliated with Rolex.
+            {" · Optimized for web"}
           </p>
         </div>
       </div>

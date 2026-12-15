@@ -3,6 +3,8 @@ import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/watch/SmoothScroll";
 import Footer from "@/components/watch/Footer";
+import WhatsAppButton from "@/components/watch/WhatsAppButton";
+import ScrollToTopButton from "@/components/watch/ScrollToTopButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "AUREN | Time, Perfected.",
+  title: "DialDaur | Time, Perfected.",
   description: "An immersive luxury watch experience.",
 };
 
@@ -30,6 +32,8 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </SmoothScroll>
+        <ScrollToTopButton />
+        <WhatsAppButton />
       </body>
     </html>
   );

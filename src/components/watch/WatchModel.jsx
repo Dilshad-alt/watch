@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Center, Resize, useGLTF } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,6 +12,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function WatchModel() {
   const watchRef = useRef();
   const { scene } = useGLTF("/models/watch.glb");
+  const size = useThree((state) => state.size);
+  const aspect = size.height > 0 ? size.width / size.height : 1;
+  const responsiveScale = aspect < 0.85 ? Math.max(0.7, aspect / 0.85) : 1;
 
   useGSAP(() => {
     const watch = watchRef.current;
@@ -191,12 +195,14 @@ export default function WatchModel() {
   }, []);
 
   return (
-    <group ref={watchRef}>
-      <Resize scale={2.5}>
-        <Center>
-          <primitive object={scene} />
-        </Center>
-      </Resize>
+    <group scale={responsiveScale}>
+      <group ref={watchRef}>
+        <Resize scale={2.5}>
+          <Center>
+            <primitive object={scene} />
+          </Center>
+        </Resize>
+      </group>
     </group>
   );
 }

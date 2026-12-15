@@ -1,9 +1,9 @@
 import WatchScene from "@/components/watch/WatchScene";
-import Craftsmanship from "@/components/watch/Craftsmanship";
-import Specifications from "@/components/watch/Specifications";
+import HeroHeader from "@/components/watch/HeroHeader";
 import About from "@/components/watch/About";
 import Collection from "@/components/watch/Collection";
 import WearYourStyle from "@/components/watch/WearYourStyle";
+import Testimonials from "@/components/watch/Testimonials";
 
 export default function Home() {
   return (
@@ -11,32 +11,18 @@ export default function Home() {
       <section id="watch-section" className="relative h-[500vh]">
         <div
           id="watch-stage"
-          className="sticky top-0 h-screen w-full overflow-hidden bg-[#eeeeeb] text-[#101010]"
+          className="sticky top-0 h-dvh w-full overflow-hidden bg-[#eeeeeb] text-[#101010]"
         >
           {/* Navbar */}
-          <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 py-6 md:px-12">
-            <a href="#" className="text-xl font-medium tracking-[0.4em]">
-              AUREN
-            </a>
-
-            <nav className="hidden gap-10 text-xs uppercase tracking-widest md:flex">
-              <a href="#watch-section">Collection</a>
-              <a href="#craftsmanship">Craftsmanship</a>
-              <a href="#about">About</a>
-            </nav>
-
-            <span className="text-xs uppercase tracking-widest">
-              Est. 2026
-            </span>
-          </header>
+          <HeroHeader />
 
           {/* Background Typography */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
             <h1
               id="watch-title"
-              className="text-[13vw] font-light tracking-wide text-black/15"
+              className="select-none whitespace-nowrap text-center text-[clamp(1.75rem,8.5vw,9.5rem)] font-light tracking-wide text-black/15"
             >
-              AUREN
+              DIALDAUR
             </h1>
           </div>
 
@@ -52,7 +38,7 @@ export default function Home() {
           >
             <svg
               viewBox="0 0 800 600"
-              className="w-[85%] max-w-[850px] overflow-visible"
+              className="max-h-[72dvh] w-[85%] max-w-[850px] overflow-visible"
               fill="none"
             >
               {[25, -25, 65].map((angle) => (
@@ -71,61 +57,69 @@ export default function Home() {
             </svg>
           </div>
 
-          {/* Chapter Indicators */}
-          <div className="pointer-events-none absolute right-8 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-6 md:flex">
-            {["01", "02", "03", "04", "05"].map((number, index) => (
-              <div
-                key={number}
-                data-chapter={index}
-                className={`flex items-center gap-3 text-[10px] tracking-widest ${index === 0 ? "opacity-100" : "opacity-30"
-                  }`}
-              >
+          {/* Bounded Overlay Controls */}
+          <div className="pointer-events-none absolute inset-0 z-30 mx-auto w-full max-w-7xl">
+            {/* Chapter Indicators */}
+            <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col gap-6 md:right-12 md:flex">
+              {["01", "02", "03", "04", "05"].map((number, index) => (
                 <div
-                  data-chapter-line={index}
-                  className={`h-px bg-current ${index === 0 ? "w-6" : "w-2"
+                  key={number}
+                  data-chapter={index}
+                  className={`flex items-center gap-3 text-[10px] tracking-widest ${
+                    index === 0 ? "opacity-100" : "opacity-30"
+                  }`}
+                >
+                  <div
+                    data-chapter-line={index}
+                    className={`h-px bg-current ${
+                      index === 0 ? "w-6" : "w-2"
                     }`}
-                />
+                  />
 
-                {number}
-              </div>
-            ))}
-          </div>
+                  {number}
+                </div>
+              ))}
+            </div>
 
-          {/* Product Caption */}
-          <div
-            id="watch-caption"
-            className="pointer-events-none absolute bottom-10 z-30 w-full px-4 text-center"
-          >
-            <p
-              id="watch-subtitle"
-              className="text-[10px] uppercase tracking-[0.4em]"
+            {/* Product Caption */}
+            <div
+              id="watch-caption"
+              className="absolute inset-x-0 bottom-7 mx-auto max-w-xl px-16 text-center sm:bottom-10 sm:px-20 md:px-6"
             >
-              A study in time
-            </p>
+              <p
+                id="watch-subtitle"
+                className="text-[10px] uppercase tracking-[0.35em] sm:tracking-[0.4em]"
+              >
+                A study in time
+              </p>
 
-            <p id="watch-description" className="mt-3 text-lg font-light">
-              Precision, in its purest form.
-            </p>
-          </div>
+              <p
+                id="watch-description"
+                className="mt-2.5 text-base font-light sm:mt-3 sm:text-lg"
+              >
+                Precision, in its purest form.
+              </p>
+            </div>
 
-          {/* Scroll Hint */}
-          <div className="absolute bottom-10 left-12 z-30 hidden items-center gap-4 md:flex">
-            <span className="text-[10px] uppercase tracking-widest">
-              Scroll to explore
-            </span>
+            {/* Scroll Hint */}
+            <div className="absolute bottom-10 left-24 hidden items-center gap-4 md:flex">
+              <span className="text-[10px] uppercase tracking-widest">
+                Scroll to explore
+              </span>
 
-            <div className="h-10 w-px bg-current opacity-40" />
-          </div>
+              <div className="h-10 w-px bg-current opacity-40" />
+            </div>
 
-          {/* Chapter Counter */}
-          <div className="absolute bottom-10 right-12 z-30 hidden text-right md:block">
-            <p className="text-[10px] uppercase tracking-widest opacity-50">
-              Designed to endure
-            </p>
+            {/* Chapter Counter */}
+            <div className="absolute bottom-10 right-24 hidden text-right md:block">
+              <p className="text-[10px] uppercase tracking-widest opacity-50">
+                Designed to endure
+              </p>
 
-            <p id="chapter-counter" className="mt-2 text-xs">
-              01 / 05
-            </p>
+              <p id="chapter-counter" className="mt-2 text-xs">
+                01 / 05
+              </p>
+            </div>
           </div>
 
           {/* Progress Bar */}
@@ -137,13 +131,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Collection/>
+      <Collection />
       <WearYourStyle />
-       <About />
-      <Craftsmanship />
-      <Craftsmanship />
-      <Specifications />
-     
+      <About />
+      <Testimonials />
     </main>
   );
 }

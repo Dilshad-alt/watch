@@ -23,7 +23,15 @@ export default function SmoothScroll({ children }) {
 
     gsap.ticker.add(update);
 
+    const handleScrollToTop = (event) => {
+      event.preventDefault();
+      lenis.scrollTo(0, { duration: 1.2 });
+    };
+
+    window.addEventListener("dialdaur:scroll-top", handleScrollToTop);
+
     return () => {
+      window.removeEventListener("dialdaur:scroll-top", handleScrollToTop);
       gsap.ticker.remove(update);
       lenis.destroy();
     };
