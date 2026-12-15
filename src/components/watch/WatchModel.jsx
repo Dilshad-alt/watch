@@ -26,11 +26,11 @@ export default function WatchModel() {
     const progressBar = document.getElementById("scroll-progress");
 
     const sections = [
-      ["AUREN", "A study in time", "Precision, in its purest form."],
+      ["DIALDAUR", "A study in time", "Precision, in its purest form."],
       ["TIMELESS", "02 / Design", "Every angle. Considered."],
       ["CRAFTSMANSHIP", "03 / Engineering", "Excellence in every link."],
       ["THE DETAILS", "04 / Perfection", "Designed beyond time."],
-      ["AUREN", "05 / The Collection", "Time, perfected."],
+      ["DIALDAUR", "05 / The Collection", "Time, perfected."],
     ];
 
     let currentIndex = -1;

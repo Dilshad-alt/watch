@@ -4,6 +4,32 @@ import About from "@/components/watch/About";
 import Collection from "@/components/watch/Collection";
 import WearYourStyle from "@/components/watch/WearYourStyle";
 import Testimonials from "@/components/watch/Testimonials";
+import { getSiteUrl } from "@/lib/site";
+
+const baseUrl = getSiteUrl();
+
+export const metadata = {
+  title: "DialDaur | Luxury Watches in Karachi — Time, Perfected.",
+  description:
+    "Discover DialDaur watches in Karachi. Browse our collection in PKR and order directly via WhatsApp with Cash on Delivery.",
+  alternates: {
+    canonical: baseUrl,
+  },
+  openGraph: {
+    title: "DialDaur | Luxury Watches in Karachi — Time, Perfected.",
+    description:
+      "Discover DialDaur watches in Karachi. Browse our collection in PKR and order directly via WhatsApp with Cash on Delivery.",
+    url: baseUrl,
+    siteName: "DialDaur",
+    type: "website",
+    images: [
+      {
+        url: `${baseUrl}/images/watches/About%20Section%20Watch.png`,
+        alt: "DialDaur Luxury Chronograph Watch",
+      },
+    ],
+  },
+};
 
 export default function Home() {
   return (

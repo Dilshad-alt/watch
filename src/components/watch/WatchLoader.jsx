@@ -9,7 +9,7 @@ export default function WatchLoader() {
     <Html center>
       <div className="flex w-[240px] flex-col items-center text-[#101010]">
         <h2 className="text-3xl font-light tracking-[0.4em]">
-          AUREN
+          DialDaur
         </h2>
 
         <div className="mt-8 h-[2px] w-full bg-black/10">

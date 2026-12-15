@@ -9,6 +9,7 @@ import {
   getBusinessWhatsAppNumber,
   hasConfirmedPkrPrice,
 } from "@/lib/ordering";
+import { getSiteUrl } from "@/lib/site";
 
 const subscribe = () => () => {};
 
@@ -18,7 +19,7 @@ export default function ProductDetails({ watch }) {
   const productUrl = useSyncExternalStore(
     subscribe,
     () => window.location.href,
-    () => `/watch/${watch.slug}`
+    () => `${getSiteUrl()}/watch/${watch.slug}`
   );
 
   const hasPrice = hasConfirmedPkrPrice(watch);

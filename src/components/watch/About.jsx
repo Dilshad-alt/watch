@@ -52,7 +52,7 @@ export default function About() {
           {/* Left Editorial Content */}
           <div className="relative z-20 bg-[#0d0d0d] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 md:w-[48%] md:bg-transparent md:px-0 md:py-24 lg:w-[46%]">
             <p className="text-[10px] uppercase tracking-[0.42em] text-white/45 md:text-[11px]">
-              03 / The Auren Philosophy
+              03 / The DialDaur Philosophy
             </p>
 
             <h2 className="mt-6 text-4xl font-light leading-[1.02] tracking-tight text-[#f5f5f2] sm:mt-7 sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem]">

@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/watch/SmoothScroll";
 import Footer from "@/components/watch/Footer";
 import WhatsAppButton from "@/components/watch/WhatsAppButton";
 import ScrollToTopButton from "@/components/watch/ScrollToTopButton";
+import { getSiteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: "DialDaur | Time, Perfected.",
-  description: "An immersive luxury watch experience.",
+  description:
+    "Explore DialDaur’s curated watch collection in Karachi with Cash on Delivery and direct WhatsApp ordering.",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    siteName: "DialDaur",
+    type: "website",
+    locale: "en_PK",
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { watches } from "@/data/watches";
 import ProductGallery from "@/components/watch/ProductGallery";
 import ProductDetails from "@/components/watch/ProductDetails";
+import { formatPkr, hasConfirmedPkrPrice } from "@/lib/ordering";
+import { getSiteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return watches.map((watch) => ({
@@ -16,9 +18,31 @@ export async function generateMetadata({ params }) {
 
   if (!watch) return {};
 
+  const baseUrl = getSiteUrl();
+  const canonicalUrl = `${baseUrl}/watch/${watch.slug}`;
+  const title = `${watch.name} — ${watch.category} Watch | DialDaur`;
+  const priceText = hasConfirmedPkrPrice(watch)
+    ? ` Available in Karachi for ${formatPkr(watch.pricePkr)} with Cash on Delivery.`
+    : " Cash on Delivery available in Karachi.";
+  const description = `${watch.description}${priceText}`;
+  const primaryImage = watch.images[0]
+    ? `${baseUrl}${watch.images[0]}`
+    : undefined;
+
   return {
-    title: `${watch.name} | DialDaur`,
-    description: watch.description,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: "DialDaur",
+      type: "website",
+      images: primaryImage ? [{ url: primaryImage, alt: watch.name }] : undefined,
+    },
   };
 }
 

@@ -13,7 +13,7 @@ export default function Collection() {
         {/* Section Heading */}
         <div className="mb-10 sm:mb-12">
           <p className="text-[10px] uppercase tracking-[0.4em] text-black/50">
-            Discover Auren
+            Discover DialDaur
           </p>
 
           <h2 className="mt-4 text-4xl font-light tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
