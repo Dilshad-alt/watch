@@ -88,7 +88,8 @@
   animation-delay: -12s;
 }
 
-.section[data-paused="true"] .track {
+.section[data-paused="true"] .track,
+.section[data-inview="false"] .track {
   animation-play-state: paused;
 }
 

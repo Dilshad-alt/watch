@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Center, Resize, useGLTF } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import gsap from "gsap";
@@ -9,12 +9,21 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function WatchModel() {
+export default function WatchModel({ onReady }) {
   const watchRef = useRef();
   const { scene } = useGLTF("/models/watch.glb");
   const size = useThree((state) => state.size);
+  const invalidate = useThree((state) => state.invalidate);
   const aspect = size.height > 0 ? size.width / size.height : 1;
   const responsiveScale = aspect < 0.85 ? Math.max(0.7, aspect / 0.85) : 1;
+
+  useEffect(() => {
+    invalidate();
+    const rafId = window.requestAnimationFrame(() => {
+      onReady?.();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [invalidate, onReady, responsiveScale]);
 
   useGSAP(() => {
     const watch = watchRef.current;
@@ -24,6 +33,8 @@ export default function WatchModel() {
     const description = document.getElementById("watch-description");
     const counter = document.getElementById("chapter-counter");
     const progressBar = document.getElementById("scroll-progress");
+    const chapters = document.querySelectorAll("[data-chapter]");
+    const chapterLines = document.querySelectorAll("[data-chapter-line]");
 
     const sections = [
       ["DIALDAUR", "A study in time", "Precision, in its purest form."],
@@ -42,6 +53,7 @@ export default function WatchModel() {
         start: "top top",
         end: "bottom bottom",
         scrub: 1.5,
+        invalidateOnRefresh: true,
       },
     });
 
@@ -149,34 +161,33 @@ export default function WatchModel() {
       duration: 0.4,
     }, 3.6);
 
-    // Scroll progress and chapter synchronization
+    // Scroll progress and chapter synchronization + R3F demand frame invalidation
     tl.eventCallback("onUpdate", () => {
+      invalidate();
+
       const progress = tl.progress();
       const chapterProgress = progress * 4;
       const index = Math.min(Math.round(chapterProgress), 4);
       const distance = Math.abs(chapterProgress - index);
       const opacity = Math.max(0, 1 - distance * 2);
 
-      title.style.opacity = opacity;
-      subtitle.style.opacity = opacity;
-      description.style.opacity = opacity;
-
-      // Progress bar
-      progressBar.style.transform = `scaleX(${progress})`;
+      if (title) title.style.opacity = opacity;
+      if (subtitle) subtitle.style.opacity = opacity;
+      if (description) description.style.opacity = opacity;
+      if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
 
       if (index === currentIndex) return;
 
       currentIndex = index;
 
-      title.textContent = sections[index][0];
-      subtitle.textContent = sections[index][1];
-      description.textContent = sections[index][2];
+      if (title) title.textContent = sections[index][0];
+      if (subtitle) subtitle.textContent = sections[index][1];
+      if (description) description.textContent = sections[index][2];
+      if (counter) {
+        counter.textContent = `${String(index + 1).padStart(2, "0")} / 05`;
+      }
 
-      // Chapter counter
-      counter.textContent = `${String(index + 1).padStart(2, "0")} / 05`;
-
-      // Active chapter indicators
-      document.querySelectorAll("[data-chapter]").forEach((element, i) => {
+      chapters.forEach((element, i) => {
         gsap.to(element, {
           opacity: i === index ? 1 : 0.3,
           duration: 0.3,
@@ -184,7 +195,7 @@ export default function WatchModel() {
         });
       });
 
-      document.querySelectorAll("[data-chapter-line]").forEach((line, i) => {
+      chapterLines.forEach((line, i) => {
         gsap.to(line, {
           width: i === index ? 24 : 8,
           duration: 0.3,
@@ -192,7 +203,15 @@ export default function WatchModel() {
         });
       });
     });
-  }, []);
+
+    ScrollTrigger.refresh();
+    invalidate();
+
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+    };
+  }, [invalidate]);
 
   return (
     <group scale={responsiveScale}>

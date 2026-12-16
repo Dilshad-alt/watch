@@ -1,5 +1,7 @@
-import WatchScene from "@/components/watch/WatchScene";
+import "lenis/dist/lenis.css";
+import WatchHeroCanvas from "@/components/watch/WatchHeroCanvas";
 import HeroHeader from "@/components/watch/HeroHeader";
+import SmoothScroll from "@/components/watch/SmoothScroll";
 import About from "@/components/watch/About";
 import Collection from "@/components/watch/Collection";
 import WearYourStyle from "@/components/watch/WearYourStyle";
@@ -33,29 +35,30 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main>
-      <section id="watch-section" className="relative h-[500vh]">
-        <div
-          id="watch-stage"
-          className="sticky top-0 h-dvh w-full overflow-hidden bg-[#eeeeeb] text-[#101010]"
-        >
-          {/* Navbar */}
-          <HeroHeader />
+    <SmoothScroll>
+      <main>
+        <section id="watch-section" className="relative h-[500vh]">
+          <div
+            id="watch-stage"
+            className="sticky top-0 h-dvh w-full overflow-hidden bg-[#eeeeeb] text-[#101010]"
+          >
+            {/* Navbar */}
+            <HeroHeader />
 
-          {/* Background Typography */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-            <h1
-              id="watch-title"
-              className="select-none whitespace-nowrap text-center text-[clamp(1.75rem,8.5vw,9.5rem)] font-light tracking-wide text-black/15"
-            >
-              DIALDAUR
-            </h1>
-          </div>
+            {/* Background Typography */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+              <h1
+                id="watch-title"
+                className="select-none whitespace-nowrap text-center text-[clamp(1.75rem,8.5vw,9.5rem)] font-light tracking-wide text-black/15"
+              >
+                DIALDAUR
+              </h1>
+            </div>
 
-          {/* 3D Watch */}
-          <div className="absolute inset-0 z-10">
-            <WatchScene />
-          </div>
+            {/* Watch Poster + Lazy-Loaded 3D Watch */}
+            <div className="absolute inset-0 z-10">
+              <WatchHeroCanvas />
+            </div>
 
           {/* Orbital Lines */}
           <div
@@ -161,6 +164,7 @@ export default function Home() {
       <WearYourStyle />
       <About />
       <Testimonials />
-    </main>
+      </main>
+    </SmoothScroll>
   );
 }

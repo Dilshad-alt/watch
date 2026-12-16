@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Testimonials.module.css";
 
 const reviews = [
@@ -109,14 +109,33 @@ function WatchReview({ review, decorative = false }) {
 }
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: "150px 0px" }
+    );
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className={styles.section}
       aria-labelledby="testimonials-title"
       data-paused={paused}
+      data-inview={inView}
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12">
         <header className={styles.header}>

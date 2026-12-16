@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
 const getYear = () => new Date().getFullYear();
@@ -13,32 +13,59 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const footerRef = useRef(null);
   const stageRef = useRef(null);
   const dialRef = useRef(null);
   const pointerOffsetRef = useRef(null);
+  const metricsRef = useRef({ limit: 0, radius: 0 });
+  const [inView, setInView] = useState(false);
   const year = useSyncExternalStore(subscribe, getYear, getServerYear);
 
   useEffect(() => {
+    const footer = footerRef.current;
     const stage = stageRef.current;
     const dial = dialRef.current;
-    if (!stage || !dial) return;
+    if (!footer || !stage || !dial) return undefined;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
 
+    const updateMetrics = () => {
+      const radius = dial.offsetWidth / 2;
+      const limit = Math.max(0, stage.clientWidth / 2 - radius - 16);
+      metricsRef.current = { limit, radius };
+    };
+
+    updateMetrics();
+
+    const resizeObserver = new ResizeObserver(updateMetrics);
+    resizeObserver.observe(stage);
+    resizeObserver.observe(dial);
+
+    let isVisible = false;
     let rafId = null;
     let phase = 0;
     let currentX = 0;
     let lastTime = performance.now();
 
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
     const tick = (now) => {
+      if (!isVisible || document.hidden || motionQuery.matches) {
+        rafId = null;
+        return;
+      }
+
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
       phase += dt * 0.45;
 
-      const radius = dial.offsetWidth / 2;
+      const { limit, radius } = metricsRef.current;
       if (radius > 0) {
-        const limit = Math.max(0, stage.clientWidth / 2 - radius - 16);
         const autoTarget = Math.sin(phase) * limit * 0.85;
         const targetX =
           pointerOffsetRef.current !== null
@@ -55,12 +82,34 @@ export default function Footer() {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const syncLoop = () => {
+      setInView(isVisible);
+      if (isVisible && !document.hidden && !motionQuery.matches) {
+        if (rafId === null) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncLoop();
+      },
+      { rootMargin: "150px 0px" }
+    );
+    intersectionObserver.observe(footer);
+
+    document.addEventListener("visibilitychange", syncLoop);
 
     return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
+      stopLoop();
+      document.removeEventListener("visibilitychange", syncLoop);
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
     };
   }, []);
 
@@ -78,6 +127,8 @@ export default function Footer() {
 
   return (
     <footer
+      ref={footerRef}
+      data-inview={inView}
       onPointerMove={moveDial}
       onPointerLeave={releaseDial}
       className="overflow-hidden bg-[#171b19] text-[#e8e1cf]"
@@ -96,10 +147,10 @@ export default function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap gap-x-5 gap-y-2 text-sm md:flex-col md:gap-3"
           >
-            <Link href="/#collection" className="hover:underline">
+            <Link href="/#collection" prefetch={false} className="hover:underline">
               Collection
             </Link>
-            <Link href="/#about" className="hover:underline">
+            <Link href="/#about" prefetch={false} className="hover:underline">
               About
             </Link>
             <Link href="/blog" className="hover:underline">

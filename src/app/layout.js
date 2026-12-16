@@ -1,8 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import "lenis/dist/lenis.css";
-import SmoothScroll from "@/components/watch/SmoothScroll";
 import Footer from "@/components/watch/Footer";
 import WhatsAppButton from "@/components/watch/WhatsAppButton";
 import ScrollToTopButton from "@/components/watch/ScrollToTopButton";
@@ -42,10 +40,8 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SmoothScroll>
-          {children}
-          <Footer />
-        </SmoothScroll>
+        {children}
+        <Footer />
         <ScrollToTopButton />
         <WhatsAppButton />
         <Script id="google-tag-init" strategy="afterInteractive">

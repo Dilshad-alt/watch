@@ -46,20 +46,39 @@ export default function WearYourStyle() {
   const orbitRef = useRef(null);
   const wrapperRefs = useRef([]);
   const cardRefs = useRef([]);
+  const lastZIndices = useRef([]);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    watches.forEach((watch) => {
-      const image = new window.Image();
-      image.src = watch.hand;
-    });
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    let preloaded = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!preloaded && entries.some((entry) => entry.isIntersecting)) {
+          preloaded = true;
+          watches.forEach((watch) => {
+            const image = new window.Image();
+            image.src = watch.hand;
+          });
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(section);
+
+    return () => observer.disconnect();
   }, []);
 
   useGSAP(
     () => {
+      const section = sectionRef.current;
       const orbit = orbitRef.current;
-      const animation = { angle: 0 };
+      if (!section || !orbit) return undefined;
 
+      const animation = { angle: 0 };
       let activeIndex = -1;
 
       const metrics = {
@@ -89,26 +108,27 @@ export default function WearYourStyle() {
           if (!card || !wrapper) return;
 
           const angle =
-            animation.angle +
-            (index * Math.PI * 2) / watches.length;
+            animation.angle + (index * Math.PI * 2) / watches.length;
 
           const x = Math.sin(angle) * metrics.radiusX;
           const y =
             metrics.centerOffsetY - Math.cos(angle) * metrics.radiusY;
 
           const focus = (Math.cos(angle) + 1) / 2;
+          const zIndex = 5 + Math.round(focus * 16);
 
-          // Keep upper/active cards above the hand (z-10) and lower-orbit cards behind the wrist.
-          gsap.set(wrapper, {
-            zIndex: 5 + Math.round(focus * 16),
-          });
+          if (lastZIndices.current[index] !== zIndex) {
+            lastZIndices.current[index] = zIndex;
+            wrapper.style.zIndex = String(zIndex);
+          }
 
-          gsap.set(card, {
-            x,
-            y,
-            scale: 0.78 + focus * 0.32,
-            opacity: 0.6 + focus * 0.4,
-          });
+          const scale = 0.78 + focus * 0.32;
+          const opacity = 0.6 + focus * 0.4;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(
+            1
+          )}px, 0) scale(${scale.toFixed(3)})`;
+          card.style.opacity = opacity.toFixed(3);
         });
 
         const index =
@@ -128,21 +148,52 @@ export default function WearYourStyle() {
       updateMetrics();
       updateCards();
 
-      gsap.to(animation, {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const tween = gsap.to(animation, {
         angle: Math.PI * 2,
         duration: 25,
         ease: "none",
         repeat: -1,
+        paused: true,
         onUpdate: updateCards,
       });
 
-      const observer = new ResizeObserver(() => {
+      let inView = false;
+
+      const syncPlayState = () => {
+        if (!prefersReducedMotion && inView && !document.hidden) {
+          tween.play();
+        } else {
+          tween.pause();
+        }
+      };
+
+      const intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          syncPlayState();
+        },
+        { rootMargin: "150px 0px" }
+      );
+      intersectionObserver.observe(section);
+
+      const resizeObserver = new ResizeObserver(() => {
         updateMetrics();
         updateCards();
       });
-      observer.observe(orbit);
+      resizeObserver.observe(orbit);
 
-      return () => observer.disconnect();
+      document.addEventListener("visibilitychange", syncPlayState);
+
+      return () => {
+        document.removeEventListener("visibilitychange", syncPlayState);
+        intersectionObserver.disconnect();
+        resizeObserver.disconnect();
+        tween.kill();
+      };
     },
     { scope: sectionRef }
   );
@@ -187,6 +238,7 @@ export default function WearYourStyle() {
         {/* Animation Stage */}
         <div
           ref={orbitRef}
+          style={{ contain: "layout style" }}
           className="relative h-[440px] w-full sm:h-[560px] md:h-[680px] lg:h-[740px] xl:h-[820px]"
         >
           {/* Decorative Background */}
@@ -224,10 +276,11 @@ export default function WearYourStyle() {
                 ref={(element) => {
                   cardRefs.current[index] = element;
                 }}
-                className={`w-[78px] rounded-xl border p-1.5 backdrop-blur-xl transition-[background-color,border-color,color,box-shadow] duration-500 sm:w-[112px] sm:rounded-2xl sm:p-2.5 md:w-[145px] md:p-3 ${
+                style={{ willChange: "transform, opacity" }}
+                className={`w-[78px] rounded-xl border p-1.5 backdrop-blur-sm transition-[background-color,border-color,color,box-shadow] duration-500 sm:w-[112px] sm:rounded-2xl sm:p-2.5 md:w-[145px] md:p-3 ${
                   active === index
                     ? "border-[#94293b] bg-[#6e1624] text-white shadow-[0_16px_36px_rgba(110,22,36,0.38)] ring-2 ring-[#6e1624]/30"
-                    : "border-white/60 bg-white/55 text-[#101010] shadow-lg"
+                    : "border-white/70 bg-white/80 text-[#101010] shadow-lg"
                 }`}
               >
                 {/* Watch Image */}

@@ -61,6 +61,7 @@ export default async function ProductPage({ params }) {
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-6 sm:px-8 md:px-12 md:py-8">
         <Link
           href="/"
+          prefetch={false}
           className="text-lg font-medium tracking-[0.3em] sm:text-xl sm:tracking-[0.4em]"
         >
           DialDaur
@@ -68,6 +69,7 @@ export default async function ProductPage({ params }) {
 
         <Link
           href="/#collection"
+          prefetch={false}
           className="whitespace-nowrap text-[11px] uppercase tracking-widest transition-opacity hover:opacity-70 sm:text-xs"
         >
           ← Back to Collection

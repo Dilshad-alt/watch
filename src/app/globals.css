@@ -43,6 +43,10 @@ body {
   animation: dial-second-sweep 60s linear infinite;
 }
 
+footer[data-inview="false"] .dial-second-hand {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dial-second-hand {
     animation: none;
