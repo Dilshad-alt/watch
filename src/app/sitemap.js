@@ -26,5 +26,6 @@ export default function sitemap() {
     ...productEntries,
     { url: `${baseUrl}/blog` },
     ...blogEntries,
+    { url: `${baseUrl}/policies` },
   ];
 }
