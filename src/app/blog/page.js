@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { posts } from "../../data/blog";
+
+export const metadata = {
+  title: { absolute: "Watch Guides | DialDaur" },
+  description: "Practical guides on buying, sizing and choosing a watch.",
+  alternates: {
+    canonical: "https://dialdaur.vercel.app/blog",
+  },
+};
+
+export default function BlogPage() {
+  return (
+    <main className="bg-[#eeeeeb] px-6 py-16 text-[#101010] sm:px-10 md:py-24 lg:px-16">
+      <div className="mx-auto w-full max-w-5xl">
+        <h1 className="text-4xl font-light tracking-tight md:text-6xl">
+          Watch Guides
+        </h1>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {posts.map(({ slug, title, description }) => (
+            <article
+              key={slug}
+              className="flex flex-col rounded-2xl border border-black/10 bg-white p-6 md:p-8"
+            >
+              <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
+              <p className="mt-3 leading-relaxed text-black/70">{description}</p>
+              <div className="mt-auto pt-6">
+                <Link
+                  href={`/blog/${slug}`}
+                  className="text-sm underline underline-offset-4"
+                  aria-label={`Read ${title}`}
+                >
+                  Read the guide →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}

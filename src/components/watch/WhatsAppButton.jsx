@@ -1,3 +1,6 @@
+"use client";
+
+import { trackWhatsAppChatClick } from "@/lib/analytics";
 import { getBusinessWhatsAppNumber } from "@/lib/ordering";
 
 export default function WhatsAppButton() {
@@ -14,6 +17,7 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsAppChatClick()}
       aria-label="Chat on WhatsApp (+92 314 8529226)"
       title="Chat with DialDaur on WhatsApp"
       className="group fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] hover:shadow-[0_14px_34px_rgba(37,211,102,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] md:bottom-6 md:right-6 md:h-14 md:w-14"

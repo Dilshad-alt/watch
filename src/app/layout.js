@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/watch/SmoothScroll";
 import Footer from "@/components/watch/Footer";
 import WhatsAppButton from "@/components/watch/WhatsAppButton";
 import ScrollToTopButton from "@/components/watch/ScrollToTopButton";
+import { GTM_CONTAINER_ID } from "@/lib/analytics";
 import { getSiteUrl } from "@/lib/site";
 
 const geistSans = Geist({
@@ -47,10 +48,6 @@ export default function RootLayout({ children }) {
         </SmoothScroll>
         <ScrollToTopButton />
         <WhatsAppButton />
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-PR2QG3SG"
-          strategy="afterInteractive"
-        />
         <Script id="google-tag-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -58,6 +55,10 @@ export default function RootLayout({ children }) {
             gtag('js', new Date());
           `}
         </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -66,6 +66,9 @@ export default function Footer() {
             <Link href="/#about" className="hover:underline">
               About
             </Link>
+            <Link href="/blog" className="hover:underline">
+              Watch Guides
+            </Link>
           </nav>
 
           <div

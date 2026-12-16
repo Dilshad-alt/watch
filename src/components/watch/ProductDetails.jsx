@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { trackWhatsAppOrderClick } from "@/lib/analytics";
 import {
   DELIVERY_FEE_PKR,
   buildWhatsAppOrderUrl,
@@ -146,6 +147,12 @@ export default function ProductDetails({ watch }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppOrderClick({
+                productSlug: watch.slug,
+                quantity: breakdown.quantity,
+              })
+            }
             className="mt-5 flex w-full items-center justify-center border border-[#101010] bg-[#101010] px-8 py-5 text-center text-xs uppercase tracking-[0.3em] text-white transition-colors hover:bg-[#262626]"
           >
             Order on WhatsApp

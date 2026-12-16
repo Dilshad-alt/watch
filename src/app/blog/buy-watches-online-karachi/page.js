@@ -1,0 +1,67 @@
+import Link from "next/link";
+
+export const metadata = {
+  title: {
+    absolute: "How to Buy a Watch Online in Karachi | DialDaur",
+  },
+  description:
+    "Learn what to check before buying a watch online in Karachi, from wrist fit and product photos to delivery charges and cash on delivery.",
+  alternates: {
+    canonical: "https://dialdaur.vercel.app/blog/buy-watches-online-karachi",
+  },
+};
+
+const sections = [
+  {
+    title: "Start with the fit",
+    text: "Wrap a soft measuring tape around the spot where you normally wear your watch. If you only have a ruler, use a strip of paper to mark the overlap and measure it flat. Ask for the strap’s usable length and the case measurements. A watch can fit around your wrist and still feel too large if the case extends past its edges.",
+  },
+  {
+    title: "Check photos from more than one angle",
+    text: "A front photo shows the dial clearly, while a side photo helps you judge the case thickness. Look for a close-up of the clasp or buckle as well. If a photo leaves you unsure about the dial colour or finish, ask the seller for a photo in daylight.",
+  },
+  {
+    title: "Confirm the full price before ordering",
+    text: "Check the watch price, delivery fee and final amount due. For example, a Rs. 1,999 watch with Rs. 200 delivery comes to Rs. 2,199. Ask about exchange or return terms before confirming, especially if you’re unsure about the fit.",
+  },
+  {
+    title: "How ordering works at DialDaur",
+    text: "Open the watch’s product page, select the quantity and tap Order on WhatsApp. The message includes the watch and your order total. Send it so we can confirm availability and arrange a Karachi delivery time. Payment is made on delivery.",
+  },
+];
+
+export default function KarachiWatchBuyingGuide() {
+  return (
+    <main className="bg-[#eeeeeb] px-6 py-16 text-[#101010] md:py-24">
+      <article className="mx-auto max-w-3xl">
+        <Link href="/blog" className="text-sm underline underline-offset-4">
+          ← Watch Guides
+        </Link>
+
+        <h1 className="mt-8 text-4xl font-light tracking-tight md:text-6xl">
+          How to Buy a Watch Online in Karachi
+        </h1>
+
+        <p className="mt-6 text-lg leading-relaxed text-black/70">
+          Buying a watch online is easier when you know what to check before
+          ordering. Start with how it will fit, how it looks from different
+          angles and what you’ll pay when it arrives.
+        </p>
+
+        {sections.map(({ title, text }) => (
+          <section key={title} className="mt-10 border-t border-black/15 pt-6">
+            <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
+            <p className="mt-3 leading-relaxed text-black/75">{text}</p>
+          </section>
+        ))}
+
+        <Link
+          href="/#collection"
+          className="mt-10 inline-block rounded-full bg-[#101010] px-6 py-3 text-sm text-white"
+        >
+          Explore the DialDaur Collection
+        </Link>
+      </article>
+    </main>
+  );
+}
