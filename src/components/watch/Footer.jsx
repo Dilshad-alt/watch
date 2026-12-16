@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
 const getYear = () => new Date().getFullYear();
@@ -15,35 +15,71 @@ const socialLinks = [
 export default function Footer() {
   const stageRef = useRef(null);
   const dialRef = useRef(null);
+  const pointerOffsetRef = useRef(null);
   const year = useSyncExternalStore(subscribe, getYear, getServerYear);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const dial = dialRef.current;
+    if (!stage || !dial) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionQuery.matches) return;
+
+    let rafId = null;
+    let phase = 0;
+    let currentX = 0;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+      phase += dt * 0.45;
+
+      const radius = dial.offsetWidth / 2;
+      if (radius > 0) {
+        const limit = Math.max(0, stage.clientWidth / 2 - radius - 16);
+        const autoTarget = Math.sin(phase) * limit * 0.85;
+        const targetX =
+          pointerOffsetRef.current !== null
+            ? Math.max(-limit, Math.min(limit, pointerOffsetRef.current))
+            : autoTarget;
+
+        currentX += (targetX - currentX) * Math.min(1, dt * 6);
+        const angle = (currentX / radius) * (180 / Math.PI);
+
+        dial.style.setProperty("--dial-x", `${currentX.toFixed(2)}px`);
+        dial.style.setProperty("--dial-angle", `${angle.toFixed(2)}deg`);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
 
   function moveDial(event) {
     const stage = stageRef.current;
-    const dial = dialRef.current;
-
-    if (
-      !stage ||
-      !dial ||
-      event.pointerType !== "mouse" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (!stage || event.pointerType !== "mouse") return;
 
     const bounds = stage.getBoundingClientRect();
-    const radius = dial.offsetWidth / 2;
-    const limit = Math.max(0, bounds.width / 2 - radius - 16);
-    const offset = event.clientX - bounds.left - bounds.width / 2;
-    const x = Math.max(-limit, Math.min(limit, offset));
-    const angle = (x / radius) * (180 / Math.PI);
+    pointerOffsetRef.current = event.clientX - bounds.left - bounds.width / 2;
+  }
 
-    dial.style.setProperty("--dial-x", `${x}px`);
-    dial.style.setProperty("--dial-angle", `${angle}deg`);
+  function releaseDial() {
+    pointerOffsetRef.current = null;
   }
 
   return (
     <footer
       onPointerMove={moveDial}
+      onPointerLeave={releaseDial}
       className="overflow-hidden bg-[#171b19] text-[#e8e1cf]"
     >
       <div className="mx-auto max-w-[1600px] px-5 pt-10 sm:px-10 md:pt-14 lg:px-14">
@@ -81,7 +117,7 @@ export default function Footer() {
           >
             <div
               ref={dialRef}
-              className="absolute bottom-2 left-1/2 aspect-square w-28 rounded-full border border-[#74766c] bg-[#242824] shadow-[0_12px_24px_#0007,inset_0_0_0_5px_#171b19,inset_0_0_0_6px_#45483f] transition-transform duration-[420ms] ease-out motion-reduce:transform-none motion-reduce:transition-none md:w-36"
+              className="absolute bottom-2 left-1/2 aspect-square w-28 rounded-full border border-[#74766c] bg-[#242824] shadow-[0_12px_24px_#0007,inset_0_0_0_5px_#171b19,inset_0_0_0_6px_#45483f] will-change-transform motion-reduce:transform-none md:w-36"
               style={{
                 transform:
                   "translateX(calc(-50% + var(--dial-x, 0px))) rotate(var(--dial-angle, 0deg))",
