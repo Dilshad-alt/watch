@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import GuideCoverImage from "@/components/blog/GuideCoverImage";
 import { posts } from "../../../data/blog";
 
 const guides = posts.filter((post) => post.sections);
@@ -43,6 +44,17 @@ export default async function GuidePage({ params }) {
           {guide.title}
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-black/70">{guide.intro}</p>
+
+        {guide.image && (
+          <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#e5e5e1]">
+            <GuideCoverImage
+              src={guide.image}
+              alt={guide.imageAlt || guide.title}
+              sizes="(max-width: 768px) 100vw, 768px"
+              priority
+            />
+          </div>
+        )}
 
         {guide.sections.map(({ title, text }) => (
           <section key={title} className="mt-10 border-t border-black/15 pt-6">

@@ -1,4 +1,10 @@
 import Link from "next/link";
+import GuideCoverImage from "@/components/blog/GuideCoverImage";
+import { posts } from "../../../data/blog";
+
+const karachiPost = posts.find(
+  (post) => post.slug === "buy-watches-online-karachi"
+);
 
 export const metadata = {
   title: {
@@ -47,6 +53,17 @@ export default function KarachiWatchBuyingGuide() {
           ordering. Start with how it will fit, how it looks from different
           angles and what you’ll pay when it arrives.
         </p>
+
+        {karachiPost?.image && (
+          <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#e5e5e1]">
+            <GuideCoverImage
+              src={karachiPost.image}
+              alt={karachiPost.imageAlt || karachiPost.title}
+              sizes="(max-width: 768px) 100vw, 768px"
+              priority
+            />
+          </div>
+        )}
 
         {sections.map(({ title, text }) => (
           <section key={title} className="mt-10 border-t border-black/15 pt-6">

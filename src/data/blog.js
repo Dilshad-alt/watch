@@ -4,12 +4,16 @@ export const posts = [
     title: "How to Buy a Watch Online in Karachi",
     description:
       "Check the fit, compare product photos and know what you’ll pay before placing a cash-on-delivery order.",
+    image: "/images/blog/buy-watches-online-karachi.webp",
+    imageAlt: "How to Buy a Watch Online in Karachi",
   },
   {
     slug: "quartz-vs-automatic-watches",
     title: "Quartz vs. Automatic Watches: Which Should You Buy?",
     description:
       "Compare quartz and automatic watches by how they work, what upkeep they need and which suits your routine.",
+    image: "/images/blog/quartz-vs-automatic-watches.webp",
+    imageAlt: "Automatic and quartz watch movements side by side",
     intro:
       "If you want a watch you can pick up and wear after leaving it in a drawer for a few days, quartz is usually the simpler choice. If you enjoy the workings of a mechanical watch and wear it regularly, an automatic may suit you better.",
     sections: [
@@ -32,6 +36,8 @@ export const posts = [
     title: "How to Measure Your Wrist for a Watch",
     description:
       "Measure your wrist at home and use that measurement to compare strap lengths and watch case sizes.",
+    image: "/images/blog/how-to-measure-wrist-for-watch.webp",
+    imageAlt: "Wristwatch fit and sizing on the wrist",
     intro:
       "A wrist measurement tells you whether the strap can fit. The size and shape of the case determine how the watch sits on top of your wrist. Check both before ordering online.",
     sections: [
@@ -54,6 +60,8 @@ export const posts = [
     title: "How to Choose a Watch for Office and Everyday Wear",
     description:
       "Pick an everyday watch based on dial readability, cuff fit and the strap you’ll be comfortable wearing.",
+    image: "/images/blog/choose-watch-for-office-and-everyday-wear.webp",
+    imageAlt: "Stainless steel chronograph worn with an office suit cuff",
     intro:
       "Think about what you wear on a normal workday and what you do after work. A watch that reads easily, fits under your sleeve and stays comfortable is more likely to become the one you reach for every morning.",
     sections: [
