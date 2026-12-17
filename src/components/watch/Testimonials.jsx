@@ -18,10 +18,48 @@ const reviews = [
     strap: "steel",
   },
   {
+    quote: "Clean dial and solid weight.",
+    author: "Tariq · Karachi",
+    avatar: "/images/testimonials/customer-7.jpg",
+    strap: "brown",
+    olive: true,
+  },
+  {
+    quote: "Goes well with formal wear.",
+    author: "Hira · Karachi",
+    avatar: "/images/testimonials/customer-8.jpg",
+    strap: "black",
+  },
+  {
+    quote: "Fast COD across Karachi.",
+    author: "Usman · Karachi",
+    avatar: "/images/testimonials/customer-9.jpg",
+    strap: "steel",
+  },
+  {
+    quote: "Gifted it, loved the box.",
+    author: "Fatima · Karachi",
+    avatar: "/images/testimonials/customer-6.jpg",
+    strap: "brown",
+    olive: true,
+  },
+  {
     quote: "It arrived well packed.",
     author: "Bilal · Karachi",
     avatar: "/images/testimonials/customer-3.jpg",
     strap: "brown",
+  },
+  {
+    quote: "Classy look for daily wear.",
+    author: "Nadia · Karachi",
+    avatar: "/images/testimonials/customer-10.jpg",
+    strap: "steel",
+  },
+  {
+    quote: "Keeps time effortlessly.",
+    author: "Daniyal · Karachi",
+    avatar: "/images/testimonials/customer-11.jpg",
+    strap: "black",
   },
   {
     quote: "The strap is comfortable.",
@@ -31,17 +69,20 @@ const reviews = [
     olive: true,
   },
   {
+    quote: "Worth every rupee spent.",
+    author: "Kamran · Karachi",
+    avatar: "/images/testimonials/customer-12.jpg",
+    strap: "steel",
+  },
+  {
     quote: "Easy to order on WhatsApp.",
     author: "Saad · Karachi",
     avatar: "/images/testimonials/customer-5.jpg",
-    strap: "steel",
+    strap: "black",
   },
 ];
 
-function buildLane(offset, startShape) {
-  const ordered = [...reviews.slice(offset), ...reviews.slice(0, offset)];
-  const items = [...ordered, ordered[0]];
-
+function buildLane(items, startShape) {
   return items.map((review, index) => ({
     ...review,
     shape:
@@ -55,7 +96,10 @@ function buildLane(offset, startShape) {
   }));
 }
 
-const lanes = [buildLane(0, "round"), buildLane(2, "square")];
+const lanes = [
+  buildLane(reviews.slice(0, 6), "round"),
+  buildLane(reviews.slice(6, 12), "square"),
+];
 
 function WatchReview({ review, decorative = false }) {
   return (
