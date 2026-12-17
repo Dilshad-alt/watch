@@ -31,6 +31,11 @@ export const metadata = {
     type: "website",
     locale: "en_PK",
   },
+  verification: {
+    other: {
+      "msvalidate.01": "9E1EB5EC697C3FB92ED139025DF94137",
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
