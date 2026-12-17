@@ -9,7 +9,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function WatchModel({ active = true, onReady }) {
+export default function WatchModel({ active = true }) {
   const watchRef = useRef();
   const activeRef = useRef(active);
   const { scene } = useGLTF("/models/watch.glb");
@@ -25,16 +25,6 @@ export default function WatchModel({ active = true, onReady }) {
       invalidate();
     }
   }, [active, invalidate]);
-
-  useEffect(() => {
-    if (activeRef.current) {
-      invalidate();
-    }
-    const rafId = window.requestAnimationFrame(() => {
-      onReady?.();
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [invalidate, onReady, responsiveScale]);
 
   useGSAP(() => {
     const watch = watchRef.current;

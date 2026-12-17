@@ -55,7 +55,7 @@ export default function Home() {
               </h1>
             </div>
 
-            {/* Watch Poster + Lazy-Loaded 3D Watch */}
+            {/* 3D Watch */}
             <div className="absolute inset-0 z-10">
               <WatchHeroCanvas />
             </div>
