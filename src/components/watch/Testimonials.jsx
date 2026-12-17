@@ -112,6 +112,7 @@ export default function Testimonials() {
   const sectionRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -121,11 +122,19 @@ export default function Testimonials() {
       (entries) => {
         setInView(entries.some((entry) => entry.isIntersecting));
       },
-      { rootMargin: "150px 0px" }
+      { rootMargin: "40px 0px" }
     );
     observer.observe(section);
 
-    return () => observer.disconnect();
+    const onVisibilityChange = () => {
+      setTabVisible(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
   return (
@@ -135,7 +144,7 @@ export default function Testimonials() {
       className={styles.section}
       aria-labelledby="testimonials-title"
       data-paused={paused}
-      data-inview={inView}
+      data-inview={inView && tabVisible}
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12">
         <header className={styles.header}>

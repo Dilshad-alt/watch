@@ -176,7 +176,7 @@ export default function WearYourStyle() {
           inView = entries.some((entry) => entry.isIntersecting);
           syncPlayState();
         },
-        { rootMargin: "150px 0px" }
+        { rootMargin: "40px 0px" }
       );
       intersectionObserver.observe(section);
 
@@ -277,10 +277,10 @@ export default function WearYourStyle() {
                   cardRefs.current[index] = element;
                 }}
                 style={{ willChange: "transform, opacity" }}
-                className={`w-[78px] rounded-xl border p-1.5 backdrop-blur-sm transition-[background-color,border-color,color,box-shadow] duration-500 sm:w-[112px] sm:rounded-2xl sm:p-2.5 md:w-[145px] md:p-3 ${
+                className={`w-[78px] rounded-xl border p-1.5 transition-[background-color,border-color,color,box-shadow] duration-500 sm:w-[112px] sm:rounded-2xl sm:p-2.5 md:w-[145px] md:p-3 ${
                   active === index
-                    ? "border-[#94293b] bg-[#6e1624] text-white shadow-[0_16px_36px_rgba(110,22,36,0.38)] ring-2 ring-[#6e1624]/30"
-                    : "border-white/70 bg-white/80 text-[#101010] shadow-lg"
+                    ? "border-[#94293b] bg-[#6e1624] text-white shadow-[0_14px_28px_rgba(110,22,36,0.34)] ring-2 ring-[#6e1624]/30"
+                    : "border-white/80 bg-white/95 text-[#101010] shadow-md"
                 }`}
               >
                 {/* Watch Image */}

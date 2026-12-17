@@ -5,13 +5,13 @@ import { Environment, Lightformer } from "@react-three/drei";
 import { Suspense } from "react";
 import WatchModel from "./WatchModel";
 
-export default function WatchScene({ onReady }) {
+export default function WatchScene({ active = true, onReady }) {
   return (
     <div className="relative h-full w-full">
       <Canvas
-        frameloop="demand"
+        frameloop={active ? "demand" : "never"}
         camera={{ position: [0, 0, 6], fov: 40 }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         gl={{
           antialias: true,
           alpha: true,
@@ -55,7 +55,7 @@ export default function WatchScene({ onReady }) {
               scale={[6, 6, 1]}
             />
           </Environment>
-          <WatchModel onReady={onReady} />
+          <WatchModel active={active} onReady={onReady} />
         </Suspense>
       </Canvas>
     </div>

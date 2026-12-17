@@ -43,12 +43,50 @@ body {
   animation: dial-second-sweep 60s linear infinite;
 }
 
-footer[data-inview="false"] .dial-second-hand {
+.footer-dial {
+  --roll-x: 68px;
+  --roll-deg: 70deg;
+  transform: translate3d(-50%, 0, 0);
+  animation: footer-dial-roll 11s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .footer-dial {
+    --roll-x: 190px;
+    --roll-deg: 151deg;
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-dial {
+    --roll-x: 280px;
+    --roll-deg: 223deg;
+  }
+}
+
+@keyframes footer-dial-roll {
+  from {
+    transform: translate3d(calc(-50% - var(--roll-x)), 0, 0)
+      rotate(calc(-1 * var(--roll-deg)));
+  }
+  to {
+    transform: translate3d(calc(-50% + var(--roll-x)), 0, 0)
+      rotate(var(--roll-deg));
+  }
+}
+
+footer[data-active="false"] .dial-second-hand,
+footer[data-active="false"] .footer-dial {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dial-second-hand {
+  .dial-second-hand,
+  .footer-dial {
     animation: none;
+  }
+
+  .footer-dial {
+    transform: translate3d(-50%, 0, 0);
   }
 }

@@ -9,8 +9,9 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function WatchModel({ onReady }) {
+export default function WatchModel({ active = true, onReady }) {
   const watchRef = useRef();
+  const activeRef = useRef(active);
   const { scene } = useGLTF("/models/watch.glb");
   const size = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
@@ -18,7 +19,17 @@ export default function WatchModel({ onReady }) {
   const responsiveScale = aspect < 0.85 ? Math.max(0.7, aspect / 0.85) : 1;
 
   useEffect(() => {
-    invalidate();
+    activeRef.current = active;
+    if (active) {
+      ScrollTrigger.update();
+      invalidate();
+    }
+  }, [active, invalidate]);
+
+  useEffect(() => {
+    if (activeRef.current) {
+      invalidate();
+    }
     const rafId = window.requestAnimationFrame(() => {
       onReady?.();
     });
@@ -163,7 +174,9 @@ export default function WatchModel({ onReady }) {
 
     // Scroll progress and chapter synchronization + R3F demand frame invalidation
     tl.eventCallback("onUpdate", () => {
-      invalidate();
+      if (activeRef.current) {
+        invalidate();
+      }
 
       const progress = tl.progress();
       const chapterProgress = progress * 4;

@@ -12,30 +12,57 @@ export default function WatchHeroCanvas() {
   const containerRef = useRef(null);
   const [shouldLoad3D, setShouldLoad3D] = useState(false);
   const [isModelReady, setIsModelReady] = useState(false);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
 
   const handleReady = useCallback(() => {
     setIsModelReady(true);
   }, []);
 
   useEffect(() => {
-    if (shouldLoad3D) return undefined;
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    const section = document.getElementById("watch-section") || container;
+
+    let visible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        setIsHeroVisible(visible);
+      },
+      { rootMargin: "80px 0px" }
+    );
+    observer.observe(section);
+
+    const onVisibilityChange = () => {
+      setIsTabVisible(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (shouldLoad3D) {
+      return () => {
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      };
+    }
 
     let idleId = null;
     let timerId = null;
     let triggered = false;
 
     const triggerLoad = () => {
-      if (triggered) return;
+      if (triggered || !visible) return;
       triggered = true;
       setShouldLoad3D(true);
-      cleanup();
+      cleanupInteraction();
     };
 
     const onInteract = () => {
       triggerLoad();
     };
 
-    const cleanup = () => {
+    const cleanupInteraction = () => {
       window.removeEventListener("pointerdown", onInteract);
       window.removeEventListener("wheel", onInteract);
       window.removeEventListener("touchstart", onInteract);
@@ -49,13 +76,12 @@ export default function WatchHeroCanvas() {
       }
     };
 
-    window.addEventListener("pointerdown", onInteract, { passive: true, once: true });
-    window.addEventListener("wheel", onInteract, { passive: true, once: true });
-    window.addEventListener("touchstart", onInteract, { passive: true, once: true });
-    window.addEventListener("keydown", onInteract, { passive: true, once: true });
-    window.addEventListener("scroll", onInteract, { passive: true, once: true });
+    window.addEventListener("pointerdown", onInteract, { passive: true });
+    window.addEventListener("wheel", onInteract, { passive: true });
+    window.addEventListener("touchstart", onInteract, { passive: true });
+    window.addEventListener("keydown", onInteract, { passive: true });
+    window.addEventListener("scroll", onInteract, { passive: true });
 
-    // Defer 3D load until idle/post-hydration so initial FCP/LCP and TBT remain minimal.
     if (typeof window.requestIdleCallback === "function") {
       idleId = window.requestIdleCallback(
         () => {
@@ -67,12 +93,18 @@ export default function WatchHeroCanvas() {
       timerId = window.setTimeout(triggerLoad, 2200);
     }
 
-    return cleanup;
+    return () => {
+      cleanupInteraction();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [shouldLoad3D]);
+
+  const isActive = isHeroVisible && isTabVisible;
 
   return (
     <div ref={containerRef} className="relative h-full w-full">
-      {/* Lightweight Watch Poster (always paints first, fades out once 3D renders) */}
+      {/* Lightweight Watch Poster (paints first, fades out once 3D renders) */}
       <div
         aria-hidden={isModelReady}
         className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${
@@ -92,8 +124,8 @@ export default function WatchHeroCanvas() {
         </div>
       </div>
 
-      {/* Lazy-loaded interactive 3D Watch */}
-      {shouldLoad3D && <WatchScene onReady={handleReady} />}
+      {/* Lazy-loaded interactive 3D Watch (suspends rendering when off-screen) */}
+      {shouldLoad3D && <WatchScene active={isActive} onReady={handleReady} />}
     </div>
   );
 }
