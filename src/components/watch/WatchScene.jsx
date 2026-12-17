@@ -22,7 +22,7 @@ export default function WatchScene({ active = true, onReady }) {
         <directionalLight position={[4, 6, 5]} intensity={1.1} />
 
         <Suspense fallback={null}>
-          <Environment resolution={128} frames={1}>
+          <Environment resolution={64} frames={1}>
             <Lightformer
               form="rect"
               intensity={2.4}
@@ -46,13 +46,6 @@ export default function WatchScene({ active = true, onReady }) {
               position={[5, -1, 2]}
               rotation={[0, -Math.PI / 2, 0]}
               scale={[6, 4, 1]}
-            />
-            <Lightformer
-              form="ring"
-              intensity={1.2}
-              color="#ffffff"
-              position={[0, 0, -5]}
-              scale={[6, 6, 1]}
             />
           </Environment>
           <WatchModel active={active} onReady={onReady} />

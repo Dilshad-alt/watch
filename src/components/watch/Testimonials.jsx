@@ -85,6 +85,7 @@ function WatchReview({ review, decorative = false }) {
                 src={review.avatar}
                 alt={decorative ? "" : review.author}
                 fill
+                loading="eager"
                 sizes="48px"
                 className="object-cover object-top"
               />
