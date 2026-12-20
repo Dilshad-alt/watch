@@ -52,6 +52,10 @@ export const posts = [
       {
         title: "Check how far the case reaches across your wrist",
         text: "Case diameter tells you how wide the watch face is. Lug-to-lug length tells you how far the case extends from one strap attachment to the other. Compare both with a watch you already find comfortable. If the measurements are missing, ask for them before ordering.",
+        example: {
+          title: "Watch fit example",
+          text: "Sizing example: If your wrist measures 17 cm and you’re considering a watch with a 40 mm case, check the lug-to-lug length too. This is the distance between the tips of the lugs at the 12 and 6 o’clock ends of the case. It helps you judge how far the watch will reach across your wrist.",
+        },
       },
     ],
   },

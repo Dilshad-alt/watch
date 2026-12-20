@@ -24,6 +24,17 @@ export default function GuideSections({ sections }) {
             )
           : section.text}
       </p>
+
+      {section.example && (
+        <div className="mt-5 rounded-xl border border-black/10 bg-white/45 p-4 sm:p-5">
+          <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-black/60">
+            {section.example.title}
+          </h3>
+          <p className="mt-2 leading-relaxed text-black/75">
+            {section.example.text}
+          </p>
+        </div>
+      )}
     </section>
   ));
 }

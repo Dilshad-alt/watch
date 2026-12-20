@@ -41,7 +41,7 @@ const sections = [
   {
     title: "How ordering works at DialDaur",
     parts: [
-      "Open the watch’s product page, select the quantity and tap Order on WhatsApp. The message includes the watch and your order total. Send it so we can confirm availability and arrange a Karachi delivery time. Payment is made on delivery—review our ",
+      "DialDaur accepts Karachi Cash on Delivery orders confirmed through WhatsApp, with a flat Rs. 200 delivery fee per order. Choose a watch on its product page, select your quantity, and tap Order on WhatsApp to open a prefilled message showing the watch, Rs. 200 delivery charge, and total payable on delivery. Send the message so we can confirm availability, your address, and a Karachi delivery time before dispatch, then pay in cash when it arrives—review our ",
       {
         text: "delivery and cash-on-delivery policies",
         href: "/policies",
