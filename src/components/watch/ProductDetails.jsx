@@ -1,7 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { trackWhatsAppOrderClick } from "@/lib/analytics";
+import {
+  canUseMetaPixel,
+  subscribeMetaPixelState,
+  trackMetaViewContent,
+  trackMetaWhatsAppActivation,
+} from "@/lib/metaPixel";
 import {
   DELIVERY_FEE_PKR,
   buildWhatsAppOrderUrl,
@@ -24,6 +31,32 @@ export default function ProductDetails({ watch }) {
   );
 
   const hasPrice = hasConfirmedPkrPrice(watch);
+  const confirmedPrice = hasPrice ? watch.pricePkr : null;
+  const pixelEnabled = useSyncExternalStore(
+    subscribeMetaPixelState,
+    canUseMetaPixel,
+    () => false
+  );
+  const trackedWatchIdRef = useRef(null);
+
+  useEffect(() => {
+    if (!pixelEnabled) {
+      trackedWatchIdRef.current = null;
+      return;
+    }
+
+    if (trackedWatchIdRef.current === watch.id) {
+      return;
+    }
+
+    trackedWatchIdRef.current = watch.id;
+    trackMetaViewContent({
+      id: watch.id,
+      name: watch.name,
+      pricePkr: confirmedPrice,
+    });
+  }, [pixelEnabled, watch.id, watch.name, confirmedPrice]);
+
   const phoneNumber = getBusinessWhatsAppNumber();
   const breakdown = hasPrice
     ? calculateOrderBreakdown(watch.pricePkr, quantity)
@@ -147,12 +180,17 @@ export default function ProductDetails({ watch }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
+            onClick={() => {
               trackWhatsAppOrderClick({
                 productSlug: watch.slug,
                 quantity: breakdown.quantity,
-              })
-            }
+              });
+              trackMetaWhatsAppActivation({
+                productId: watch.id,
+                productName: watch.name,
+                buttonLocation: "product_order",
+              });
+            }}
             className="mt-5 flex w-full items-center justify-center border border-[#101010] bg-[#101010] px-8 py-5 text-center text-xs uppercase tracking-[0.3em] text-white transition-colors hover:bg-[#262626]"
           >
             Order on WhatsApp
@@ -203,6 +241,21 @@ export default function ProductDetails({ watch }) {
           <p className="mt-2 text-sm">Cash on Delivery</p>
         </div>
       </div>
+
+      {watch.fitGuide && (
+        <div className="mt-6 border-t border-black/15 pt-6">
+          <p className="text-[10px] uppercase tracking-widest opacity-50">
+            {watch.fitGuide.label}
+          </p>
+
+          <Link
+            href={watch.fitGuide.href}
+            className="mt-2 inline-block text-sm underline underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            {watch.fitGuide.text}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

@@ -38,6 +38,11 @@ export const watches = [
     pricePkr: 1999,
     images: [1],
     description: "Minimal styling designed for everyday elegance.",
+    fitGuide: {
+      label: "Watch fit guide",
+      text: "How to measure your wrist for a watch",
+      href: "/blog/how-to-measure-wrist-for-watch",
+    },
   },
   {
     id: 5,

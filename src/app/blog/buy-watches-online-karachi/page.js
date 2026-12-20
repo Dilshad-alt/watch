@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideCoverImage from "@/components/blog/GuideCoverImage";
+import GuideSections from "@/components/blog/GuideSections";
 import { posts } from "../../../data/blog";
 
 const karachiPost = posts.find(
@@ -20,7 +21,14 @@ export const metadata = {
 const sections = [
   {
     title: "Start with the fit",
-    text: "Wrap a soft measuring tape around the spot where you normally wear your watch. If you only have a ruler, use a strip of paper to mark the overlap and measure it flat. Ask for the strap’s usable length and the case measurements. A watch can fit around your wrist and still feel too large if the case extends past its edges.",
+    parts: [
+      "Wrap a soft measuring tape around the spot where you normally wear your watch. If you only have a ruler, use a strip of paper to mark the overlap and measure it flat—for step-by-step details, see ",
+      {
+        text: "how to measure your wrist for a watch",
+        href: "/blog/how-to-measure-wrist-for-watch",
+      },
+      ". Ask for the strap’s usable length and the case measurements. A watch can fit around your wrist and still feel too large if the case extends past its edges.",
+    ],
   },
   {
     title: "Check photos from more than one angle",
@@ -32,7 +40,14 @@ const sections = [
   },
   {
     title: "How ordering works at DialDaur",
-    text: "Open the watch’s product page, select the quantity and tap Order on WhatsApp. The message includes the watch and your order total. Send it so we can confirm availability and arrange a Karachi delivery time. Payment is made on delivery.",
+    parts: [
+      "Open the watch’s product page, select the quantity and tap Order on WhatsApp. The message includes the watch and your order total. Send it so we can confirm availability and arrange a Karachi delivery time. Payment is made on delivery—review our ",
+      {
+        text: "delivery and cash-on-delivery policies",
+        href: "/policies",
+      },
+      " before confirming.",
+    ],
   },
 ];
 
@@ -65,12 +80,7 @@ export default function KarachiWatchBuyingGuide() {
           </div>
         )}
 
-        {sections.map(({ title, text }) => (
-          <section key={title} className="mt-10 border-t border-black/15 pt-6">
-            <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
-            <p className="mt-3 leading-relaxed text-black/75">{text}</p>
-          </section>
-        ))}
+        <GuideSections sections={sections} />
 
         <Link
           href="/#collection"

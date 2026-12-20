@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "@/components/watch/Footer";
 import WhatsAppButton from "@/components/watch/WhatsAppButton";
 import ScrollToTopButton from "@/components/watch/ScrollToTopButton";
+import MetaPixel from "@/components/analytics/MetaPixel";
 import { GTM_CONTAINER_ID } from "@/lib/analytics";
 import { getSiteUrl } from "@/lib/site";
 
@@ -60,6 +61,7 @@ export default function RootLayout({ children }) {
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
           strategy="afterInteractive"
         />
+        <MetaPixel />
       </body>
     </html>
   );

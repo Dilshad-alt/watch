@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideCoverImage from "@/components/blog/GuideCoverImage";
+import GuideSections from "@/components/blog/GuideSections";
 import { posts } from "../../../data/blog";
 
 const guides = posts.filter((post) => post.sections);
@@ -56,12 +57,7 @@ export default async function GuidePage({ params }) {
           </div>
         )}
 
-        {guide.sections.map(({ title, text }) => (
-          <section key={title} className="mt-10 border-t border-black/15 pt-6">
-            <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
-            <p className="mt-3 leading-relaxed text-black/75">{text}</p>
-          </section>
-        ))}
+        <GuideSections sections={guide.sections} />
 
         <Link
           href="/#collection"

@@ -67,7 +67,14 @@ export const posts = [
     sections: [
       {
         title: "Look for a dial you can read at a glance",
-        text: "Choose hands and markers that stand out clearly against the dial. If you check the time often in meetings or on the move, a simple layout can be easier to read than a dial with several small displays.",
+        parts: [
+          "Choose hands and markers that stand out clearly against the dial. If you check the time often in meetings or on the move, a simple layout can be easier to read than a dial with several small displays—for instance, a minimal everyday piece like the ",
+          {
+            text: "Quartz Standard",
+            href: "/watch/quartz-standard",
+          },
+          ".",
+        ],
       },
       {
         title: "Check the case against your shirt cuff",
