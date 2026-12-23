@@ -22,7 +22,14 @@ export function trackEvent(eventName, params = {}) {
 }
 
 /**
- * Tracks a product-page "Order on WhatsApp" tap without sending any PII,
+ * Tracks an order that was saved from the order form, without any PII.
+ */
+export function trackOrderSubmitted({ productSlug, quantity }) {
+  trackEvent("order_submitted", { product_slug: productSlug, quantity });
+}
+
+/**
+ * Tracks an order-form tap on the WhatsApp fallback link without sending any PII,
  * phone numbers, WhatsApp message text, or purchase events.
  */
 export function trackWhatsAppOrderClick({ productSlug, quantity }) {

@@ -22,7 +22,7 @@ export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: "DialDaur | Time, Perfected.",
   description:
-    "Explore DialDaur’s curated watch collection in Karachi with Cash on Delivery and direct WhatsApp ordering.",
+    "Explore DialDaur’s curated watch collection in Karachi with Cash on Delivery and easy online ordering.",
   robots: {
     index: true,
     follow: true,

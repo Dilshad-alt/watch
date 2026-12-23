@@ -13,14 +13,14 @@ const baseUrl = getSiteUrl();
 export const metadata = {
   title: "DialDaur | Luxury Watches in Karachi — Time, Perfected.",
   description:
-    "Discover DialDaur watches in Karachi. Browse our collection in PKR and order directly via WhatsApp with Cash on Delivery.",
+    "Discover DialDaur watches in Karachi. Browse our collection in PKR and order online with Cash on Delivery.",
   alternates: {
     canonical: baseUrl,
   },
   openGraph: {
     title: "DialDaur | Luxury Watches in Karachi — Time, Perfected.",
     description:
-      "Discover DialDaur watches in Karachi. Browse our collection in PKR and order directly via WhatsApp with Cash on Delivery.",
+      "Discover DialDaur watches in Karachi. Browse our collection in PKR and order online with Cash on Delivery.",
     url: baseUrl,
     siteName: "DialDaur",
     type: "website",

@@ -1,3 +1,6 @@
+// Each color is one swatch on the product page; the first is the default.
+// To add a color, put its photos in public/images/watches/<slug>/<color>/ and add
+// e.g. { name: "Blue Dial / Silver Case", images: ["blue/1", "blue/2"] }
 export const watches = [
   {
     id: 1,
@@ -6,7 +9,7 @@ export const watches = [
     category: "Elegant",
     demoUsdPrice: 249,
     pricePkr: 2499,
-    images: [1, 2, 3],
+    colors: [{ name: "Pink Pearl Dial / Rose Gold Case", images: [1, 2, 3] }],
     description: "Elegant styling with a refined and timeless appearance.",
   },
   {
@@ -16,7 +19,7 @@ export const watches = [
     category: "Mechanical",
     demoUsdPrice: 299,
     pricePkr: 2999,
-    images: [1, 2, 3],
+    colors: [{ name: "Salmon Dial / Silver Case", images: [1, 2, 3] }],
     description: "A sophisticated timepiece inspired by mechanical craftsmanship.",
   },
   {
@@ -26,7 +29,7 @@ export const watches = [
     category: "Sport",
     demoUsdPrice: 349,
     pricePkr: 3499,
-    images: [1, 2, 3],
+    colors: [{ name: "Black Dial / Green Strap", images: [1, 2, 3] }],
     description: "Bold design with a distinctive aviation-inspired appearance.",
   },
   {
@@ -36,7 +39,7 @@ export const watches = [
     category: "Classic",
     demoUsdPrice: 199,
     pricePkr: 1999,
-    images: [1],
+    colors: [{ name: "White Dial / Two-Tone Case", images: [1] }],
     description: "Minimal styling designed for everyday elegance.",
     fitGuide: {
       label: "Watch fit guide",
@@ -51,12 +54,16 @@ export const watches = [
     category: "Premium",
     demoUsdPrice: 399,
     pricePkr: 3999,
-    images: [1, 2, 3, 4],
+    colors: [{ name: "Beige Dial / Silver Case", images: [1, 2, 3, 4] }],
     description: "Contemporary design with a refined metallic finish.",
   },
-].map((watch) => ({
-  ...watch,
-  images: watch.images.map(
-    (number) => `/images/watches/${watch.slug}/${number}.webp`
-  ),
-}));
+].map((watch) => {
+  const colors = watch.colors.map((color) => ({
+    ...color,
+    images: color.images.map(
+      (image) => `/images/watches/${watch.slug}/${image}.webp`
+    ),
+  }));
+
+  return { ...watch, colors, images: colors[0].images };
+});

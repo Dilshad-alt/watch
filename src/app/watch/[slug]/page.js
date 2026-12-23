@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { watches } from "@/data/watches";
-import ProductGallery from "@/components/watch/ProductGallery";
-import ProductDetails from "@/components/watch/ProductDetails";
+import ProductView from "@/components/watch/ProductView";
 import { formatPkr, hasConfirmedPkrPrice } from "@/lib/ordering";
 import { getSiteUrl } from "@/lib/site";
 
@@ -78,12 +77,7 @@ export default async function ProductPage({ params }) {
 
       {/* Product Section */}
       <section className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-20 pt-6 sm:px-8 md:grid-cols-2 md:gap-12 md:px-12 md:pb-28 md:pt-12 lg:gap-16">
-        <ProductGallery
-          images={watch.images}
-          name={watch.name}
-        />
-
-        <ProductDetails watch={watch} />
+        <ProductView watch={watch} />
       </section>
     </main>
   );

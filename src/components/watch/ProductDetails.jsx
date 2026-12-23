@@ -2,33 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { trackWhatsAppOrderClick } from "@/lib/analytics";
 import {
   canUseMetaPixel,
   subscribeMetaPixelState,
   trackMetaViewContent,
-  trackMetaWhatsAppActivation,
 } from "@/lib/metaPixel";
 import {
+  ADVANCE_DISCOUNT_PERCENT,
   DELIVERY_FEE_PKR,
-  buildWhatsAppOrderUrl,
   calculateOrderBreakdown,
   formatPkr,
-  getBusinessWhatsAppNumber,
   hasConfirmedPkrPrice,
 } from "@/lib/ordering";
-import { getSiteUrl } from "@/lib/site";
+import ColorSelector from "./ColorSelector";
 
-const subscribe = () => () => {};
-
-export default function ProductDetails({ watch }) {
+export default function ProductDetails({ watch, colorIndex, onColorChange }) {
   const [quantity, setQuantity] = useState(1);
-
-  const productUrl = useSyncExternalStore(
-    subscribe,
-    () => window.location.href,
-    () => `${getSiteUrl()}/watch/${watch.slug}`
-  );
 
   const hasPrice = hasConfirmedPkrPrice(watch);
   const confirmedPrice = hasPrice ? watch.pricePkr : null;
@@ -57,35 +46,9 @@ export default function ProductDetails({ watch }) {
     });
   }, [pixelEnabled, watch.id, watch.name, confirmedPrice]);
 
-  const phoneNumber = getBusinessWhatsAppNumber();
   const breakdown = hasPrice
     ? calculateOrderBreakdown(watch.pricePkr, quantity)
     : null;
-
-  const whatsappUrl =
-    breakdown && phoneNumber
-      ? buildWhatsAppOrderUrl({
-          phoneNumber,
-          productName: watch.name,
-          quantity: breakdown.quantity,
-          unitPrice: breakdown.unitPrice,
-          deliveryFee: breakdown.deliveryFee,
-          total: breakdown.total,
-          productUrl,
-        })
-      : null;
-
-  let unavailableReason = null;
-  if (!phoneNumber && !hasPrice) {
-    unavailableReason =
-      "WhatsApp ordering is currently unavailable because this watch’s confirmed PKR price and business WhatsApp number are not configured.";
-  } else if (!hasPrice) {
-    unavailableReason =
-      "WhatsApp ordering is currently unavailable until the confirmed PKR price for this watch is added.";
-  } else if (!phoneNumber) {
-    unavailableReason =
-      "WhatsApp ordering is currently unavailable because the business WhatsApp number is not configured.";
-  }
 
   return (
     <div className="flex flex-col justify-center">
@@ -115,6 +78,12 @@ export default function ProductDetails({ watch }) {
         {watch.description}
       </p>
 
+      <ColorSelector
+        colors={watch.colors}
+        selectedIndex={colorIndex}
+        onSelect={onColorChange}
+      />
+
       {/* Quantity */}
       <p className="mb-3 mt-10 text-xs uppercase tracking-widest">
         Quantity
@@ -142,7 +111,7 @@ export default function ProductDetails({ watch }) {
         </button>
       </div>
 
-      {/* Order Breakdown & WhatsApp Action */}
+      {/* Order Breakdown & Action */}
       <div className="mt-6 border border-black/15 bg-white/35 p-4 sm:p-5">
         <div className="space-y-2.5 text-sm">
           <div className="flex items-center justify-between gap-4">
@@ -175,53 +144,42 @@ export default function ProductDetails({ watch }) {
           </div>
         </div>
 
-        {whatsappUrl ? (
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              trackWhatsAppOrderClick({
-                productSlug: watch.slug,
-                quantity: breakdown.quantity,
-              });
-              trackMetaWhatsAppActivation({
-                productId: watch.id,
-                productName: watch.name,
-                buttonLocation: "product_order",
-              });
-            }}
+        {hasPrice ? (
+          <Link
+            href={`/watch/${watch.slug}/order?color=${colorIndex}&qty=${quantity}`}
             className="mt-5 flex w-full items-center justify-center border border-[#101010] bg-[#101010] px-8 py-5 text-center text-xs uppercase tracking-[0.3em] text-white transition-colors hover:bg-[#262626]"
           >
-            Order on WhatsApp
-          </a>
+            Order Now
+          </Link>
         ) : (
           <button
             type="button"
             disabled
             className="mt-5 w-full cursor-not-allowed border border-[#101010] bg-[#101010] px-8 py-5 text-xs uppercase tracking-[0.3em] text-white disabled:opacity-50"
           >
-            Order on WhatsApp
+            Order Now
           </button>
         )}
 
-        {unavailableReason && (
+        {!hasPrice && (
           <p
             role="status"
             className="mt-3 text-xs leading-relaxed text-amber-950/85"
           >
-            {unavailableReason}
+            Ordering is unavailable until the confirmed PKR price for this watch
+            is added.
           </p>
         )}
       </div>
 
       <p className="mt-3 text-xs font-medium opacity-75">
-        Cash on Delivery · Karachi only
+        Cash on Delivery · {ADVANCE_DISCOUNT_PERCENT}% off with online advance
+        payment · Karachi only
       </p>
 
       <p className="mt-1.5 text-xs leading-relaxed opacity-60">
-        Send your message on WhatsApp to confirm availability and schedule
-        delivery.
+        Fill in your delivery details to place your order. Our team will contact
+        you to confirm it.
       </p>
 
       <div className="mt-10 grid grid-cols-2 gap-4 border-t border-black/15 pt-6">
@@ -238,7 +196,7 @@ export default function ProductDetails({ watch }) {
             Payment
           </p>
 
-          <p className="mt-2 text-sm">Cash on Delivery</p>
+          <p className="mt-2 text-sm">Cash on Delivery or online advance</p>
         </div>
       </div>
 

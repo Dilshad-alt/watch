@@ -16,8 +16,8 @@ const policies = [
     text: "Please confirm an order only if you intend to receive it. We confirm the watch, price, delivery fee, address and delivery time on WhatsApp before dispatching your order within Karachi. If you need to cancel or reschedule, please message us before dispatch.",
   },
   {
-    title: "Cash on delivery",
-    text: "Payment is collected in cash at the time of delivery. The confirmed total includes the watch price and the Rs. 200 delivery fee. We do not offer credit, instalments or payment at a later date.",
+    title: "Payment",
+    text: "You can pay in cash at the time of delivery, or pay online in advance and get 5% off the watch price. We send the online payment details on WhatsApp. The confirmed total includes the watch price and the Rs. 200 delivery fee. We do not offer credit, instalments or payment at a later date.",
   },
   {
     title: "Refusing an order at delivery",
@@ -29,7 +29,7 @@ const policies = [
   },
   {
     title: "Privacy",
-    text: "When you order on WhatsApp, we use the information you provide, such as your name, phone number and delivery address, to confirm your order, arrange delivery and respond to support requests. If a delivery partner handles your order, we share the contact and address details needed for delivery. You can contact us on WhatsApp for questions about your information.",
+    text: "When you place an order, the details you enter in our order form are saved in our order records on Google Sheets and sent to us by email. We use the information you provide, such as your name, phone numbers, delivery address and map location, to confirm your order, arrange delivery and respond to support requests. If a delivery partner handles your order, we share the contact and address details needed for delivery. You can contact us on WhatsApp for questions about your information.",
   },
 ];
 
