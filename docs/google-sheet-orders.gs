@@ -1,4 +1,8 @@
 /**
+ * SUPERSEDED: the website no longer works with this version. It now uses the
+ * deployed "DialDaur Orders" script (22 columns, secret key), configured with
+ * GOOGLE_APPS_SCRIPT_URL and ORDER_SECRET. Do not deploy this file.
+ *
  * DialDaur orders: saves each website order in this Google Sheet and sends an alert.
  *
  * Setup

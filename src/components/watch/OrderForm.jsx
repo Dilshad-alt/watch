@@ -32,6 +32,12 @@ const PAYMENT_OPTIONS = [
   },
 ];
 
+const ERROR_MESSAGES = {
+  invalid: "Some of your details could not be accepted. Please check them and try again, or",
+  rate_limited: "Too many attempts. Please wait a few minutes and try again, or",
+  unavailable: "We couldn’t confirm your order. Please try again, or",
+};
+
 const ID_CHARACTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function createOrderId() {
@@ -96,9 +102,10 @@ export default function OrderForm({ watch }) {
   const [payment, setPayment] = useState("cod");
   const [phoneErrors, setPhoneErrors] = useState({});
   const [sending, setSending] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState(null);
+  const [failure, setFailure] = useState(null);
   const [completedId, setCompletedId] = useState(null);
   const orderIdRef = useRef(null);
+  const sendingRef = useRef(false);
 
   const breakdown = calculateOrderBreakdown(
     watch.pricePkr,
@@ -108,7 +115,7 @@ export default function OrderForm({ watch }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (sending) return;
+    if (sendingRef.current) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -141,10 +148,11 @@ export default function OrderForm({ watch }) {
     orderIdRef.current ??= createOrderId();
     const orderId = orderIdRef.current;
 
+    sendingRef.current = true;
     setSending(true);
-    setWhatsappUrl(null);
+    setFailure(null);
 
-    let saved = false;
+    let result = null;
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
@@ -159,14 +167,15 @@ export default function OrderForm({ watch }) {
           website: field("website"),
         }),
       });
-      saved = response.ok;
+      result = await response.json();
     } catch {
       // Offline or interrupted: handled below like any other failure.
     }
 
+    sendingRef.current = false;
     setSending(false);
 
-    if (saved) {
+    if (result?.ok === true) {
       trackOrderSubmitted({
         productSlug: watch.slug,
         quantity: breakdown.quantity,
@@ -187,7 +196,10 @@ export default function OrderForm({ watch }) {
       productUrl: `${window.location.origin}/watch/${watch.slug}`,
     });
 
-    setWhatsappUrl(url);
+    setFailure({
+      message: ERROR_MESSAGES[result?.error] ?? ERROR_MESSAGES.unavailable,
+      whatsappUrl: url,
+    });
   }
 
   function handleWhatsAppClick() {
@@ -210,7 +222,7 @@ export default function OrderForm({ watch }) {
       // Edited answers are a new order, not a retry of the last one.
       onChange={() => {
         orderIdRef.current = null;
-        setWhatsappUrl(null);
+        setFailure(null);
       }}
       className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-24 pt-4 sm:px-8 md:grid-cols-[1.2fr_1fr] md:px-12 md:pt-8 lg:gap-16"
     >
@@ -368,11 +380,11 @@ export default function OrderForm({ watch }) {
           {sending ? "Placing order…" : "Order Complete"}
         </button>
 
-        {whatsappUrl && (
+        {failure && (
           <p role="alert" className="mt-4 text-sm leading-relaxed text-red-800">
-            We couldn’t confirm your order. Please try again, or{" "}
+            {failure.message}{" "}
             <a
-              href={whatsappUrl}
+              href={failure.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppClick}
